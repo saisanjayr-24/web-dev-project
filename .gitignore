@@ -1,0 +1,7 @@
+.env
+node_modules/
+pitchhub.db
+pitchhub.db-shm
+pitchhub.db-wal
+.vercel
+.env*

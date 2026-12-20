@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PitchHub – Football players, fixtures and lineups</title>
+<meta name="claude:search" content="PitchHub is a football information site with sample data. Browse player profiles with stats and honours, club and international fixtures converted to your time zone, pitch-view lineups, league tables and a two-player comparison tool. Styled like a matchday programme on turf green.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Public+Sans:wght@400;600&display=swap">
+<style>
+:root{--bg:#f3f5ef;--ink:#14201a;--mute:#5b6a60;--card:#fff;--line:#d5dccf;--turf:#14513a;--turf2:#1d6b4d;--chalk:#f4f6ee;--gold:#c9961a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1713;--ink:#e8eee6;--mute:#9bab9f;--card:#17231d;--line:#2a3a31;--turf:#0c3a29;--turf2:#14513a;--gold:#e0b13a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1713;--ink:#e8eee6;--mute:#9bab9f;--card:#17231d;--line:#2a3a31;--turf:#0c3a29;--turf2:#14513a;--gold:#e0b13a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;margin:0;line-height:1.05;letter-spacing:.01em}
+header{background:var(--turf);color:var(--chalk);background-image:repeating-linear-gradient(90deg,transparent 0 80px,rgba(255,255,255,.04) 80px 160px)}
+.top{max-width:1000px;margin:auto;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.logo{font:800 30px "Barlow Condensed",sans-serif}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--chalk);text-decoration:none;padding:6px 12px;border-radius:4px;font-weight:600}
+nav a[aria-current=page]{background:var(--chalk);color:var(--turf)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{max-width:1000px;margin:auto;padding:28px 16px 34px}
+.hero h1{font-size:clamp(40px,8vw,76px);font-weight:800}
+.hero p{max-width:52ch;margin:10px 0 0;opacity:.9}
+.tz{display:flex;gap:8px;align-items:center;font-size:14px}
+main{max-width:1000px;margin:auto;padding:20px 16px 40px}
+select,input,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:8px 10px}
+button{cursor:pointer}
+button.pri{background:var(--turf2);color:#fff;border-color:var(--turf2)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.bar input{flex:1 1 200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.pl{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c,var(--turf2));padding:12px;text-align:left;width:100%;display:block;border-radius:4px}
+.pl .n{font:800 34px "Barlow Condensed";color:var(--mute)}
+.pl b{display:block;font-size:17px}.pl span{color:var(--mute);font-size:14px}
+.sh{font-size:30px;margin:0 0 12px}
+.tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:4px}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute)}
+.fx{display:grid;grid-template-columns:1fr auto;gap:2px 12px;background:var(--card);border:1px solid var(--line);padding:12px;margin-bottom:8px;border-radius:4px}
+.fx .t{font-weight:600}.fx .w{color:var(--mute);font-size:14px}.fx .k{text-align:right;font-weight:600}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--turf2);color:#fff;margin-right:6px}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs button[aria-pressed=true]{background:var(--turf2);color:#fff;border-color:var(--turf2)}
+dialog{max-width:560px;width:calc(100% - 24px);border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:12px 0}
+.st div{background:var(--bg);padding:8px;border-radius:4px}.st b{display:block;font:800 26px "Barlow Condensed"}.st span{font-size:12px;color:var(--mute)}
+ul.ach{padding-left:18px;margin:6px 0}
+.pitch{position:relative;aspect-ratio:3/4;max-width:460px;margin:auto;background:var(--turf2);border:2px solid var(--chalk);border-radius:4px;background-image:linear-gradient(var(--chalk),var(--chalk)),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 10%,transparent 10% 20%);background-size:100% 2px,100% 100%;background-repeat:no-repeat;background-position:0 50%}
+.pitch:before{content:"";position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;border:2px solid var(--chalk);border-radius:50%;transform:translate(-50%,-50%)}
+.pp{position:absolute;transform:translate(-50%,-50%);text-align:center;color:#fff;font-size:12px;width:70px;line-height:1.2}
+.pp i{display:block;margin:0 auto 2px;width:26px;height:26px;border-radius:50%;background:var(--chalk);color:var(--turf);font:800 14px/26px "Barlow Condensed";font-style:normal}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.row{display:grid;grid-template-columns:1fr 90px 1fr;gap:8px;align-items:center;margin:8px 0;font-size:14px;text-align:center}
+.bw{height:10px;background:var(--line);border-radius:5px;overflow:hidden;display:flex}.bw.r{justify-content:flex-end}.bw i{display:block;background:var(--turf2)}.bw.r i{background:var(--gold)}
+.af{max-width:420px;background:var(--card);border:1px solid var(--line);padding:20px;border-radius:4px}.af label{display:block;margin:10px 0;font-weight:600}.af input{width:100%;margin-top:4px}.am{color:#e0564f;margin:8px 0}.dm{background:var(--bg);border:1px dashed var(--gold);padding:10px;border-radius:4px;font-size:14px}.lk{background:none;border:0;color:var(--turf2);text-decoration:underline;padding:4px 8px}.af .bar{margin:12px 0 0}
+footer{max-width:1000px;margin:auto;padding:0 16px 30px;color:var(--mute);font-size:13px}
+@media(prefers-reduced-motion:no-preference){.pl{transition:transform .12s}.pl:hover{transform:translateY(-2px)}}
+</style>
+</head>
+<body>
+<header>
+<div class="top"><div class="logo">PitchHub</div>
+<nav id="nav" aria-label="Main"></nav>
+<div class="tz"><label for="tz">Times in</label><select id="tz"></select><button id="th" aria-label="Toggle dark mode">Theme</button></div></div>
+<div class="hero"><h1 id="ht"></h1><p id="hp"></p></div>
+</header>
+<main id="app"></main>
+<footer>Sample data for demonstration. Stats, fixtures and lineups are illustrative, not live. Connect a football API such as football-data.org to make them real.</footer>
+<script>
+const P=[
+["Lionel Messi","Inter Miami","Argentina","FW",10,[1000,830,380,82000,90,2,84],["8 Ballon d'Or awards","2022 World Cup winner and Golden Ball","Copa America winner 2021 and 2024"],"#f4a6c0"],
+["Kylian Mbappe","Real Madrid","France","FW",9,[420,320,110,34000,35,1,80],["2018 World Cup winner","Ligue 1 top scorer, multiple seasons","Hat-trick in the 2022 World Cup final"],"#d9d9e0"],
+["Erling Haaland","Man City","Norway","FW",9,[320,270,50,24000,30,0,73],["Premier League Golden Boot","Treble winner 2022/23","Record 36 league goals in a Premier League season"],"#6cabdd"],
+["Jude Bellingham","Real Madrid","England","MF",5,[290,60,50,20000,40,1,89],["La Liga and Champions League winner","Euro 2024 finalist","Golden Boy award 2023"],"#d9d9e0"],
+["Mohamed Salah","Liverpool","Egypt","FW",11,[700,370,170,56000,45,1,79],["Premier League champion","Champions League winner 2019","Three Premier League Golden Boots or more"],"#c8102e"],
+["Vinicius Junior","Real Madrid","Brazil","FW",7,[360,110,90,25000,55,2,79],["Champions League winner 2022 and 2024","La Liga champion","Final goalscorer in the 2022 Champions League"],"#d9d9e0"],
+["Harry Kane","Bayern Munich","England","FW",9,[640,430,110,52000,50,0,77],["Bundesliga champion 2025","Euro finalist 2024","England's record goalscorer"],"#dc052d"],
+["Lamine Yamal","Barcelona","Spain","FW",19,[120,30,40,8000,12,0,82],["Euro 2024 winner","Young Player of the Tournament, Euro 2024","La Liga champion"],"#a50044"],
+["Rodri","Man City","Spain","MF",16,[420,40,60,35000,80,3,92],["Ballon d'Or 2024","Euro 2024 winner and Player of the Tournament","Four Premier League titles"],"#6cabdd"],
+["Kevin De Bruyne","Napoli","Belgium","MF",11,[600,120,200,45000,70,1,82],["Six Premier League titles","Champions League winner 2023","Premier League assist leader, multiple seasons"],"#12a0d7"],
+["Thibaut Courtois","Real Madrid","Belgium","GK",1,[620,0,0,55000,25,1,76],["Champions League winner 2022 and 2024","La Liga champion","Golden Glove, 2018 World Cup"],"#d9d9e0"],
+["Bukayo Saka","Arsenal","England","FW",7,[320,75,80,23000,35,0,83],["Euro 2024 finalist","Arsenal Player of the Season, multiple years","FA Cup winner 2020"],"#ef0107"]];
+const pl=P.map((p,i)=>({id:i,name:p[0],club:p[1],nat:p[2],pos:p[3],num:p[4],s:{App:p[5][0],Goals:p[5][1],Assists:p[5][2],Mins:p[5][3],Yellows:p[5][4],Reds:p[5][5],"Pass %":p[5][6]},ach:p[6],c:p[7]}));
+const base=Date.UTC(2026,11,26,12,0);const H=3600000,D=24*H;
+const club=[["Premier League","Arsenal","Man City",0,4.5],["Premier League","Liverpool","Man City",1,3],["La Liga","Real Madrid","Barcelona",1,19],["La Liga","Barcelona","Real Madrid",3,19],["Bundesliga","Bayern Munich","Dortmund",2,14.5],["Serie A","Napoli","Inter",2,17],["Premier League","Man City","Arsenal",6,15]].map(x=>({comp:x[0],h:x[1],a:x[2],t:base+x[3]*D+x[4]*H}));
+const intl=[["World Cup 2026 Qualifier","Argentina","Brazil",30,0.5],["Nations League","France","Spain",34,19],["Nations League","England","Germany",35,19.75],["Friendly","Egypt","Norway",40,16],["Continental Cup","Belgium","Netherlands",50,18]].map(x=>({comp:x[0],h:x[1],a:x[2],t:base+x[3]*D+x[4]*H}));
+const table=[["Arsenal",18,13,3,2,40,15],["Liverpool",18,12,3,3,38,18],["Man City",18,11,4,3,37,17],["Chelsea",18,9,5,4,31,20],["Newcastle",18,8,5,5,27,21]];
+const forms={"Real Madrid · 4-3-3":["Courtois","Carvajal","Militao","Rudiger","Mendy","Valverde","Tchouameni","Bellingham","Rodrygo","Mbappe","Vinicius"],"Arsenal · 4-3-3":["Raya","White","Saliba","Gabriel","Timber","Rice","Zubimendi","Odegaard","Saka","Gyokeres","Martinelli"]};
+const sl=[[50,92],[85,75],[62,75],[38,75],[15,75],[75,55],[50,58],[25,55],[82,25],[50,16],[18,25]];
+const nums=[1,2,4,3,12,8,6,5,7,9,10];
+const tzs=["Asia/Kolkata","UTC","Europe/London","Europe/Madrid","America/New_York","Asia/Tokyo","Australia/Sydney"];
+const $=s=>document.querySelector(s);
+let tz="Asia/Kolkata",fav=new Set(),pf="ALL",q="",cA=0,cB=2,tab="club",lu=Object.keys(forms)[0];
+try{fav=new Set(JSON.parse(localStorage.getItem("ph-fav")||"[]"));tz=localStorage.getItem("ph-tz")||tz}catch(e){}
+const save=()=>{if(window.syncFav)syncFav();try{localStorage.setItem("ph-fav",JSON.stringify([...fav]));localStorage.setItem("ph-tz",tz)}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=t=>new Intl.DateTimeFormat("en-GB",{timeZone:tz,weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}).format(t);
+const pages={players:["Players","Search every player and open a profile for stats and honours."],fixtures:["Fixtures","Club and international matches, shown in your time zone."],lineups:["Lineups","Starting elevens on the pitch."],tables:["Tables","League standings at a glance."],compare:["Compare","Put two players side by side."],account:["Account","Sign up, verify your email and log in."]};
+let me=null,pend=null,av="login",amsg="",aemail="";
+const call=async(m,p,b)=>{try{const r=await fetch("/api"+p,{method:m,credentials:"same-origin",headers:{"Content-Type":"application/json"},body:b?JSON.stringify(b):undefined});return{ok:r.ok,d:await r.json().catch(()=>({}))}}catch(e){return{ok:false,d:{error:"Cannot reach the server. Check that it is running."}}}};
+window.syncFav=()=>{if(me)call("PUT","/favourites",{ids:[...fav]})};
+const weak=p=>p.length<8||p.length>72||!/\d/.test(p)||!/[a-z]/i.test(p);
+async function afterLogin(u){me=u;pend=null;av="login";const f=await call("GET","/favourites");if(f.ok)f.d.ids.forEach(i=>fav.add(i));syncFav()}
+async function handle(id,d){
+ const em=(d.email||"").trim().toLowerCase();let r;
+ if(id=="f-up"){
+  if(d.name.trim().length<2)return amsg="Enter your name.";
+  if(!/^\S+@\S+\.\S+$/.test(em))return amsg="Enter a valid email address.";
+  if(weak(d.password))return amsg="Use at least 8 characters with a letter and a number.";
+  r=await call("POST","/auth/signup",{name:d.name.trim(),email:em,password:d.password});
+  if(!r.ok)return amsg=r.d.error;
+    if(r.d.user){await afterLogin(r.d.user);return}
+    pend={email:em,purpose:"verify"};aemail=em;av="otp";amsg=""
+ }else if(id=="f-in"){
+  r=await call("POST","/auth/login",{email:em,password:d.password});
+  if(!r.ok)return amsg=r.d.error;
+    if(r.d.user){await afterLogin(r.d.user);return}
+    pend={email:em,purpose:"verify"};aemail=em;av="otp";amsg=r.d.message||""
+ }else if(id=="f-fp"){
+  r=await call("POST","/auth/forgot",{email:em});
+    if(!r.ok)return amsg=r.d.error;
+    pend={email:em,purpose:"reset"};aemail=em;av="otp";amsg="If that email has an account, a recovery code was sent."
+ }else if(id=="f-otp"){
+  if(!pend)return av="login";
+  const c=d.c.trim();
+  if(pend.purpose=="reset"){pend.code=c;av="newpw";return}
+  r=await call("POST",pend.purpose=="verify"?"/auth/verify-email":"/auth/login/verify",{email:pend.email,code:c});
+  if(!r.ok)return amsg=r.d.error;
+  await afterLogin(r.d.user)
+ }else if(id=="f-np"){
+  if(weak(d.password))return amsg="Use at least 8 characters with a letter and a number.";
+  r=await call("POST","/auth/reset",{email:pend.email,code:pend.code,newPassword:d.password});
+  if(!r.ok){amsg=r.d.error;av="otp";return}
+  pend=null;av="login";amsg="Password updated. Log in with the new one."
+ }}
+function account(){
+ const m=amsg?`<p role="alert" class="am">${esc(amsg)}</p>`:"";
+ const em='<label>Email<input name="email" type="email" autocomplete="email" required></label>';
+ const pw=(l,a)=>`<label>${l}<input name="password" type="password" autocomplete="${a}" required minlength="8"></label>`;
+ if(me)return `<div class="af"><h2 class="sh">Hi, ${esc(me.name)}</h2><p>${esc(me.email)} <span class="tag">Email verified</span></p><p>You have ${fav.size} favourite player${fav.size==1?"":"s"}, saved to your account.</p><button id="lo" class="pri">Log out</button></div>`;
+ if(av=="otp"&&pend)return `<form class="af" id="f-otp"><h2 class="sh">Enter your code</h2><p class="dm">We sent a 6-digit code to ${esc(aemail)}. Use the latest code from your email.</p><label>6-digit code<input name="c" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required></label>${m}<div class="bar"><button class="pri">Verify code</button><button type="button" id="rs">Resend code</button><button type="button" id="bk">Back</button></div></form>`;
+ if(av=="signup")return `<form class="af" id="f-up"><h2 class="sh">Create account</h2><label>Name<input name="name" autocomplete="name" required></label>${em}${pw("Password","new-password")}${m}<div class="bar"><button class="pri">Sign up</button><button type="button" class="lk" data-v="login">I have an account</button></div></form>`;
+ if(av=="fp")return `<form class="af" id="f-fp"><h2 class="sh">Reset password</h2>${em}${m}<div class="bar"><button class="pri">Send code</button><button type="button" class="lk" data-v="login">Back to log in</button></div></form>`;
+ if(av=="newpw")return `<form class="af" id="f-np"><h2 class="sh">Choose a new password</h2>${pw("New password","new-password")}${m}<button class="pri">Save password</button></form>`;
+ return `<form class="af" id="f-in"><h2 class="sh">Log in</h2>${em}${pw("Password","current-password")}${m}<div class="bar"><button class="pri">Log in</button><button type="button" class="lk" data-v="signup">Create account</button><button type="button" class="lk" data-v="fp">Forgot password</button></div></form>`}
+function wireAcc(){
+ const g=id=>document.getElementById(id);
+ document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{av=b.dataset.v;amsg="";render()});
+ if(g("lo"))g("lo").onclick=async()=>{await call("POST","/auth/logout");me=null;av="login";amsg="";render()};
+ const f=document.querySelector("form.af");if(f)f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));amsg="";f.querySelector("button.pri").disabled=true;await handle(f.id,d);render()};
+ if(g("rs"))g("rs").onclick=async()=>{const p=pend.purpose;const r=p=="reset"?await call("POST","/auth/forgot",{email:pend.email}):await call("POST","/auth/resend",{email:pend.email,purpose:p});amsg=r.ok?"A new code was sent.":r.d.error;render()};
+ if(g("bk"))g("bk").onclick=()=>{av="login";pend=null;amsg="";render()}}
+call("GET","/me").then(async r=>{if(r.ok){me=r.d.user;const f=await call("GET","/favourites");if(f.ok)f.d.ids.forEach(i=>fav.add(i))}render()});
+function nav(r){$("#nav").innerHTML=Object.keys(pages).map(k=>`<a href="#${k}" ${k==r?'aria-current="page"':""}>${pages[k][0]}</a>`).join("")}
+function players(){
+ const list=pl.filter(p=>(pf=="ALL"||p.pos==pf||(pf=="FAV"&&fav.has(p.id)))&&(p.name+p.club+p.nat).toLowerCase().includes(q.toLowerCase()));
+ return `<div class="bar"><input id="q" type="search" placeholder="Search by name, club or country" aria-label="Search players" value="${esc(q)}"><select id="pf" aria-label="Filter"><option value="ALL">All positions</option><option value="GK">Goalkeepers</option><option value="MF">Midfielders</option><option value="FW">Forwards</option><option value="FAV">My favourites</option></select></div>
+ <div class="grid">${list.map(p=>`<button class="pl" style="--c:${p.c}" data-id="${p.id}"><div class="n">${p.num}</div><b>${esc(p.name)}${fav.has(p.id)?" ★":""}</b><span>${p.club} · ${p.nat} · ${p.pos}</span></button>`).join("")||"<p>No players match. Clear the search or pick another filter.</p>"}</div>`}
+function fixtures(){
+ const L=(tab=="club"?club:intl).slice().sort((a,b)=>a.t-b.t);
+ return `<div class="tabs"><button data-tab="club" aria-pressed="${tab=="club"}">Club</button><button data-tab="intl" aria-pressed="${tab=="intl"}">International</button></div>`+L.map(m=>`<div class="fx"><div class="t">${m.h} v ${m.a}</div><div class="k">${fmt(m.t)}</div><div class="w"><span class="tag">${m.comp}</span>Upcoming</div><div class="w" style="text-align:right">${tz.replace("_"," ")}</div></div>`).join("")}
+function lineups(){
+ const n=forms[lu];
+ return `<div class="bar"><select id="lu" aria-label="Choose team">${Object.keys(forms).map(k=>`<option ${k==lu?"selected":""}>${k}</option>`).join("")}</select></div><div class="pitch">${n.map((x,i)=>`<div class="pp" style="left:${sl[i][0]}%;top:${sl[i][1]}%"><i>${nums[i]}</i>${x}</div>`).join("")}</div>`}
+function tables(){return `<div class="tbl"><table><thead><tr><th>#</th><th>Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr></thead><tbody>${table.map((r,i)=>`<tr><td>${i+1}</td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]-r[6]}</td><td><b>${r[2]*3+r[3]}</b></td></tr>`).join("")}</tbody></table></div>`}
+function compare(){
+ const A=pl[cA],B=pl[cB],o=pl.map(p=>`<option value="${p.id}">${p.name}</option>`).join("");
+ const rows=Object.keys(A.s).map(k=>{const m=Math.max(A.s[k],B.s[k],1);return `<div class="row"><div><b>${A.s[k].toLocaleString()}</b><div class="bw r"><i style="width:${A.s[k]/m*100}%"></i></div></div><span>${k}</span><div><b>${B.s[k].toLocaleString()}</b><div class="bw"><i style="width:${B.s[k]/m*100}%;background:var(--gold)"></i></div></div></div>`}).join("");
+ return `<div class="cmp"><select id="ca" aria-label="First player">${o}</select><select id="cb" aria-label="Second player">${o}</select></div>${rows}`}
+function show(p){
+ const d=$("#dlg");d.innerHTML=`<h2 class="sh">${esc(p.name)}</h2><div>${p.club} · ${p.nat} · #${p.num} · ${p.pos}</div><div class="st">${Object.entries(p.s).map(([k,v])=>`<div><b>${v.toLocaleString()}</b><span>${k}</span></div>`).join("")}</div><h3>Honours</h3><ul class="ach">${p.ach.map(a=>`<li>${a}</li>`).join("")}</ul><div class="bar" style="margin:14px 0 0"><button id="fv" class="pri">${fav.has(p.id)?"Remove favourite":"Add to favourites"}</button><button id="cl">Close</button></div>`;
+ d.showModal();$("#cl").onclick=()=>d.close();$("#fv").onclick=()=>{fav.has(p.id)?fav.delete(p.id):fav.add(p.id);save();d.close();render()}}
+function render(){
+ const r=pages[location.hash.slice(1)]?location.hash.slice(1):"players";
+ nav(r);$("#ht").textContent=pages[r][0];$("#hp").textContent=pages[r][1];
+ $("#app").innerHTML=({players,fixtures,lineups,tables,compare,account})[r]()+'<dialog id="dlg"></dialog>';
+ document.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>show(pl[b.dataset.id]));
+ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
+ if(r=="account")wireAcc();const i=$("#q");if(i)i.oninput=e=>{q=e.target.value;const pos=e.target.selectionStart;render();const n=$("#q");n.focus();n.setSelectionRange(pos,pos)};
+ const f=$("#pf");if(f){f.value=pf;f.onchange=e=>{pf=e.target.value;render()}}
+ const l=$("#lu");if(l)l.onchange=e=>{lu=e.target.value;render()};
+ const a=$("#ca");if(a){a.value=cA;$("#cb").value=cB;a.onchange=e=>{cA=+e.target.value;render()};$("#cb").onchange=e=>{cB=+e.target.value;render()}}}
+$("#tz").innerHTML=tzs.map(z=>`<option ${z==tz?"selected":""}>${z}</option>`).join("");
+$("#tz").onchange=e=>{tz=e.target.value;save();render()};
+$("#th").onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
+addEventListener("hashchange",render);render();
+</script>
+</body>
+</html>
